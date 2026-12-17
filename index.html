@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas 🎄</title>
+
+<style>
+* {
+ box-sizing: border-box;
+}
+
+body {
+ margin: 0;
+ min-height: 100vh;
+ display: grid;
+ place-items: center;
+ overflow-x: hidden;
+ background:
+   radial-gradient(ellipse at 50% 0%, #34745c 0%, transparent 55%),
+   linear-gradient(145deg,#061b27,#09251e,#174b3b,#28624b);
+ color: #fff8eb;
+ font-family: Georgia,serif;
+ text-align: center;
+ padding: 20px;
+ position: relative;
+}
+
+/* NIGHT SKY */
+.sky {
+ position: fixed;
+ inset: 0;
+ pointer-events: none;
+ z-index: 0;
+ background:
+   radial-gradient(circle at 15% 20%,#ffffff55 1px,transparent 2px),
+   radial-gradient(circle at 75% 15%,#ffffff77 1px,transparent 2px),
+   radial-gradient(circle at 40% 35%,#ffffff66 1px,transparent 2px),
+   radial-gradient(circle at 90% 45%,#ffffff55 1px,transparent 2px);
+ background-size: 180px 150px;
+ animation: stars 4s ease-in-out infinite alternate;
+}
+
+@keyframes stars {
+ from {opacity:.3}
+ to {opacity:1}
+}
+
+/* MOON */
+.moon {
+ position: fixed;
+ top: 7%;
+ right: 12%;
+ width: 85px;
+ height: 85px;
+ border-radius: 50%;
+ background: #fff2c9;
+ box-shadow: 0 0 25px #fff2c988,0 0 65px #fff2c944;
+ z-index: 0;
+ animation: moonGlow 3s infinite alternate;
+}
+
+@keyframes moonGlow {
+ from {box-shadow:0 0 20px #fff2c966}
+ to {box-shadow:0 0 60px #fff2c9,0 0 100px #fff2c955}
+}
+
+/* FALLING SNOW */
+.snow {
+ position: fixed;
+ top: -20px;
+ color: white;
+ pointer-events: none;
+ z-index: 5;
+ animation: snowfall linear infinite;
+ text-shadow: 0 0 8px white;
+}
+
+@keyframes snowfall {
+ 0% {
+  transform: translateY(-10vh) translateX(0) rotate(0deg);
+  opacity: 0;
+ }
+ 10% {opacity: .9}
+ 90% {opacity: .9}
+ 100% {
+  transform: translateY(110vh) translateX(80px) rotate(360deg);
+  opacity: 0;
+ }
+}
+
+/* DANCING SNOWMAN */
+.snowman {
+ position: fixed;
+ bottom: 25px;
+ right: 5%;
+ font-size: clamp(65px,12vw,120px);
+ z-index: 1;
+ pointer-events: none;
+ animation: dance 1.5s ease-in-out infinite;
+ transform-origin: bottom center;
+ filter: drop-shadow(0 8px 12px #0005);
+}
+
+@keyframes dance {
+ 0%,100% {transform:rotate(-12deg) translateY(0)}
+ 25% {transform:rotate(12deg) translateY(-15px)}
+ 50% {transform:rotate(-12deg) translateY(0)}
+ 75% {transform:rotate(12deg) translateY(-15px)}
+}
+
+/* FLOATING TREE */
+.tree {
+ position: fixed;
+ bottom: 15px;
+ left: 5%;
+ font-size: clamp(65px,12vw,115px);
+ z-index: 1;
+ pointer-events: none;
+ animation: treeMove 3s ease-in-out infinite;
+}
+
+@keyframes treeMove {
+ 0%,100% {transform:translateY(0) rotate(-3deg)}
+ 50% {transform:translateY(-12px) rotate(3deg)}
+}
+
+/* CHRISTMAS CARD */
+.card {
+ position: relative;
+ z-index: 3;
+ width: min(600px,100%);
+ padding: 40px 20px;
+ border: 1px solid #d8b975;
+ border-radius: 24px;
+ background: #ffffff12;
+ backdrop-filter: blur(12px);
+ box-shadow: 0 15px 50px #0005;
+ animation: cardEnter 1.2s ease;
+}
+
+@keyframes cardEnter {
+ from {
+  opacity:0;
+  transform:translateY(35px) scale(.95);
+ }
+ to {
+  opacity:1;
+  transform:translateY(0) scale(1);
+ }
+}
+
+h1 {
+ font-size: clamp(38px,8vw,65px);
+ font-weight: normal;
+}
+
+h1 span {
+ color: #e8c27c;
+ font-style: italic;
+}
+
+p {
+ font: 15px/1.7 Arial;
+ color: #dce9df;
+}
+
+.countdown {
+ display: flex;
+ justify-content: center;
+ gap: 10px;
+ flex-wrap: wrap;
+ margin: 30px 0;
+}
+
+.time {
+ background: #fff8eb;
+ color: #174b3b;
+ padding: 15px;
+ border-radius: 12px;
+ min-width: 75px;
+ box-shadow: 0 5px 15px #0003;
+}
+
+.time strong {
+ display: block;
+ font-size: 30px;
+}
+
+.time small {
+ font: 11px Arial;
+ text-transform: uppercase;
+}
+
+button {
+ background: #e8c27c;
+ color: #17382c;
+ border: 0;
+ border-radius: 30px;
+ padding: 15px 25px;
+ font-weight: bold;
+ cursor: pointer;
+ margin-top: 15px;
+ transition: .3s;
+}
+
+button:hover {
+ transform: scale(1.07);
+ background: #ffe0a0;
+ box-shadow: 0 0 20px #e8c27c77;
+}
+
+#continueBtn {
+ display: none;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+ .moon {
+  width:55px;
+  height:55px;
+  right:8%;
+ }
+ .snowman {
+  right:1%;
+  bottom:5px;
+  font-size:65px;
+ }
+ .tree {
+  left:1%;
+  bottom:5px;
+  font-size:65px;
+ }
+ .card {
+  padding:30px 15px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  animation-duration:0.01ms !important;
+  animation-iteration-count:1 !important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+<div class="sky"></div>
+<div class="moon"></div>
+
+<div class="tree">🎄</div>
+<div class="snowman">⛄</div>
+
+<!-- FALLING SNOW CONTAINER -->
+<div id="snowContainer"></div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" autoplay loop>
+ <source src="Merry Christmas (Please Dont Call, I Miss You) - Bleachers & Alex Crichton.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN CARD -->
+<div class="card">
+
+ <div style="font-size:55px;animation:treeMove 2s infinite">🎄</div>
+
+ <p>A LITTLE CHRISTMAS SURPRISE</p>
+
+ <h1>
+ Merry Christmas,<br>
+ <span>MEA!</span>
+ </h1>
+
+ <p>Something special is waiting for you.</p>
+
+ <div class="countdown" id="countdown">
+
+  <div class="time">
+   <strong id="days">00</strong>
+   <small>Days</small>
+  </div>
+
+  <div class="time">
+   <strong id="hours">00</strong>
+   <small>Hours</small>
+  </div>
+
+  <div class="time">
+   <strong id="minutes">00</strong>
+   <small>Minutes</small>
+  </div>
+
+  <div class="time">
+   <strong id="seconds">00</strong>
+   <small>Seconds</small>
+  </div>
+
+ </div>
+
+ <p id="message">
+ Counting down to December 25, 2026 ❤️
+ </p>
+
+ <button id="continueBtn"
+ onclick="location.href='cake.html'">
+ Continue to your surprise 🎁
+ </button>
+
+</div>
+
+<script>
+
+// BACKGROUND MUSIC
+const bgMusic = document.getElementById('bgMusic');
+
+bgMusic.volume = 0.3;
+
+bgMusic.play().catch(() => {
+ document.addEventListener('click', function startMusic() {
+  bgMusic.play().catch(() => {});
+ }, { once: true });
+});
+
+
+// FALLING SNOW GENERATOR
+const snowContainer = document.getElementById('snowContainer');
+
+for (let i = 0; i < 45; i++) {
+
+ const snow = document.createElement('div');
+
+ snow.className = 'snow';
+ snow.textContent = Math.random() > 0.5 ? '❄' : '•';
+
+ snow.style.left = Math.random() * 100 + 'vw';
+
+ snow.style.fontSize =
+  (Math.random() * 12 + 7) + 'px';
+
+ snow.style.animationDuration =
+  (Math.random() * 7 + 5) + 's';
+
+ snow.style.animationDelay =
+  (Math.random() * 10) + 's';
+
+ snow.style.opacity = Math.random();
+
+ snowContainer.appendChild(snow);
+}
+
+
+// CHRISTMAS COUNTDOWN
+function updateCountdown() {
+
+ const target = new Date('2026-12-25T00:00:00+08:00');
+
+ let diff = target - Date.now();
+
+ const button = document.getElementById('continueBtn');
+ const countdown = document.getElementById('countdown');
+ const message = document.getElementById('message');
+
+ if (diff <= 0) {
+
+  countdown.style.display = 'none';
+
+  message.textContent =
+   "Merry Christmas! Your surprise is ready! 🎄❤️";
+
+  button.style.display = 'inline-block';
+
+  return;
+ }
+
+ const d = Math.floor(diff / 86400000);
+ const h = Math.floor(diff / 3600000) % 24;
+ const m = Math.floor(diff / 60000) % 60;
+ const s = Math.floor(diff / 1000) % 60;
+
+ document.getElementById('days').textContent =
+  String(d).padStart(2,'0');
+
+ document.getElementById('hours').textContent =
+  String(h).padStart(2,'0');
+
+ document.getElementById('minutes').textContent =
+  String(m).padStart(2,'0');
+
+ document.getElementById('seconds').textContent =
+  String(s).padStart(2,'0');
+
+ button.style.display = 'none';
+}
+
+updateCountdown();
+
+setInterval(updateCountdown,1000);
+
+</script>
+
+</body>
+</html>

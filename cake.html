@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a Wish 🎂</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(145deg,#09251e,#174b3b);
+ color:#fff8eb;
+ font-family:Georgia,serif;
+ text-align:center;
+ padding:65px 20px 20px;
+}
+
+.card{
+ width:min(560px,100%);
+ padding:30px 20px;
+ border:1px solid #d8b975;
+ border-radius:24px;
+ background:#ffffff0c;
+}
+
+h1{color:#e8c27c;font-weight:normal}
+
+p{
+ font:14px/1.7 Arial;
+ color:#dce9df;
+}
+
+button{
+ background:#e8c27c;
+ color:#17382c;
+ border:0;
+ border-radius:30px;
+ padding:14px 22px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:10px 4px;
+ transition:.3s;
+}
+
+button:hover{
+ background:#fff0c9;
+ transform:scale(1.04);
+}
+
+.cake{
+ position:relative;
+ width:230px;
+ height:190px;
+ margin:35px auto 10px;
+}
+
+.plate{
+ position:absolute;
+ bottom:10px;
+ left:4px;
+ width:222px;
+ height:22px;
+ background:#ddd;
+ border-radius:50%;
+}
+
+.side{
+ position:absolute;
+ bottom:30px;
+ left:30px;
+ width:170px;
+ height:80px;
+ background:#d98776;
+ border-radius:10px;
+}
+
+.top{
+ position:absolute;
+ bottom:75px;
+ left:30px;
+ width:170px;
+ height:40px;
+ background:#f3c8a8;
+ border-radius:50%;
+}
+
+.icing{
+ position:absolute;
+ top:0;
+ width:100%;
+ height:25px;
+ background:#fff0d9;
+ border-radius:50%;
+}
+
+.candle{
+ position:absolute;
+ bottom:110px;
+ left:109px;
+ width:13px;
+ height:58px;
+ background:repeating-linear-gradient(
+  135deg,#fff 0 7px,#d94b58 7px 13px
+ );
+ border-radius:4px;
+ z-index:2;
+}
+
+.flame{
+ position:absolute;
+ top:-28px;
+ left:-5px;
+ width:23px;
+ height:29px;
+ background:radial-gradient(
+  ellipse at 50% 65%,
+  #fff 0 20%,
+  #ffbd42 48%,
+  #ff7138 72%,
+  transparent 74%
+ );
+ border-radius:50%;
+ filter:drop-shadow(0 0 9px orange);
+ animation:flicker .6s infinite alternate;
+}
+
+@keyframes flicker{
+ to{transform:rotate(6deg) scale(1.1)}
+}
+
+.flame.off{display:none}
+
+#openLetter{
+ display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+ <div style="font-size:40px">🎄</div>
+
+ <h1>Make a Christmas Wish!</h1>
+
+ <p>
+ Make a wish, then blow toward your microphone
+ or make a loud sound to put out the candle. 🕯️
+ </p>
+
+ <div class="cake">
+  <div class="plate"></div>
+  <div class="side"><div class="icing"></div></div>
+  <div class="top"></div>
+  <div class="candle">
+   <div class="flame" id="flame"></div>
+  </div>
+ </div>
+
+ <p id="status">Requesting microphone access... 🎤</p>
+
+ <div id="success" hidden>
+  <p>Your candle is out! Your wish has been sent! ❤️</p>
+  <h2>Make your wish come true! ✨</h2>
+
+  <button id="openLetter">
+   💌 Open the Letter
+  </button>
+ </div>
+
+</div>
+
+<script>
+
+
+
+// MICROPHONE AND CANDLE
+
+const statusText=document.getElementById('status');
+const flame=document.getElementById('flame');
+const success=document.getElementById('success');
+const openLetter=document.getElementById('openLetter');
+
+let stream=null;
+let micContext=null;
+let analyser=null;
+let frame=null;
+let blowStart=0;
+let blown=false;
+
+
+// STOP MICROPHONE
+
+function stopMic(){
+
+ if(frame){
+  cancelAnimationFrame(frame);
+  frame=null;
+ }
+
+ if(stream){
+  stream.getTracks().forEach(track=>track.stop());
+ }
+
+ if(micContext){
+  micContext.close();
+ }
+
+ stream=null;
+ micContext=null;
+ analyser=null;
+}
+
+
+// CANDLE EXTINGUISHED
+
+function candleBlown(){
+
+ if(blown)return;
+
+ blown=true;
+
+ flame.classList.add('off');
+
+ statusText.textContent=
+ 'Your candle has been blown out! ✨';
+
+ stopMic();
+
+ // SHOW BUTTON IMMEDIATELY
+
+ success.hidden=false;
+ openLetter.style.display='inline-block';
+}
+
+
+// SOUND DETECTION
+
+function listen(){
+
+ if(!analyser || blown)return;
+
+ const samples=new Uint8Array(analyser.fftSize);
+
+ analyser.getByteTimeDomainData(samples);
+
+ let sum=0;
+ let peak=0;
+
+ for(let i=0;i<samples.length;i++){
+
+  const v=(samples[i]-128)/128;
+
+  sum+=v*v;
+  peak=Math.max(peak,Math.abs(v));
+
+ }
+
+ const volume=Math.sqrt(sum/samples.length);
+ const now=performance.now();
+
+ if(volume>0.035 && peak>0.09){
+
+  if(!blowStart){
+   blowStart=now;
+  }
+
+  if(
+   now-blowStart>=100 ||
+   peak>0.35
+  ){
+
+   candleBlown();
+   return;
+
+  }
+
+ }else{
+
+  blowStart=0;
+
+ }
+
+ frame=requestAnimationFrame(listen);
+}
+
+
+// REQUEST MICROPHONE
+
+async function requestMicrophoneAndListen(){
+
+ try{
+
+  if(
+   !navigator.mediaDevices ||
+   !navigator.mediaDevices.getUserMedia
+  ){
+
+   statusText.textContent=
+   'Microphone requires HTTPS or localhost.';
+
+   return;
+  }
+
+  stream=await navigator.mediaDevices.getUserMedia({
+   audio:{
+    echoCancellation:false,
+    noiseSuppression:false,
+    autoGainControl:false
+   }
+  });
+
+  if(blown){
+   stream.getTracks().forEach(track=>track.stop());
+   return;
+  }
+
+  micContext=new(
+   window.AudioContext||window.webkitAudioContext
+  )();
+
+  if(micContext.state==='suspended'){
+   await micContext.resume();
+  }
+
+  const source=micContext.createMediaStreamSource(stream);
+
+  analyser=micContext.createAnalyser();
+  analyser.fftSize=1024;
+
+  source.connect(analyser);
+
+  statusText.textContent=
+   'Listening... Blow, clap, or make a loud sound! 🎤';
+
+  listen();
+
+ }catch(error){
+
+  statusText.textContent=
+   'Microphone permission failed. Allow microphone access and refresh the page.';
+
+ }
+
+}
+
+
+// START
+
+requestMicrophoneAndListen();
+
+
+// OPEN LETTER
+
+openLetter.addEventListener('click',()=>{
+
+ if(blown){
+  location.href='letter.html';
+ }
+
+});
+
+window.addEventListener('pagehide',stopMic);
+
+</script>
+
+</body>
+</html>

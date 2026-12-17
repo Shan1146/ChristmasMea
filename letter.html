@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Christmas Letter 💌</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(145deg,#061b16,#103d2e,#28624b);
+ color:#fff8eb;
+ font-family:Georgia,serif;
+ padding:25px 15px;
+ overflow-x:hidden;
+}
+
+/* Background glow */
+body::before{
+ content:"";
+ position:fixed;
+ width:500px;height:500px;
+ background:#d6ad5540;
+ filter:blur(120px);
+ border-radius:50%;
+ top:-200px;left:-150px;
+ animation:glow 8s infinite alternate;
+ pointer-events:none;
+}
+
+@keyframes glow{
+ to{transform:translate(250px,300px) scale(1.4)}
+}
+
+/* Snow */
+.snow{
+ position:fixed;
+ top:-20px;
+ color:white;
+ opacity:.8;
+ pointer-events:none;
+ z-index:1;
+ animation:fall linear infinite;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* Main card */
+.card{
+ position:relative;
+ z-index:2;
+ width:min(650px,100%);
+ padding:35px 25px;
+ background:#fff8eb;
+ color:#35483c;
+ border-radius:22px;
+ box-shadow:0 15px 60px #0008;
+ text-align:center;
+ animation:appear 1.2s ease;
+ border:2px solid #e8d6a8;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(35px) scale(.95)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.icon{
+ font-size:50px;
+ display:inline-block;
+ animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-10px) rotate(8deg)}
+}
+
+h1{
+ color:#a93643;
+ font-weight:normal;
+ text-shadow:0 2px 10px #a9364320;
+}
+
+#letter h1{
+ animation:titleGlow 3s infinite alternate;
+}
+
+@keyframes titleGlow{
+ to{text-shadow:0 0 18px #d6a14c80}
+}
+
+.subtitle{
+ color:#9b8152;
+ font-size:13px;
+ letter-spacing:3px;
+ text-transform:uppercase;
+}
+
+/* Letter */
+.letter{
+ background:#fffdf7;
+ border:1px solid #e7d9be;
+ padding:25px;
+ border-radius:12px;
+ text-align:left;
+ font:15px/1.9 Arial,sans-serif;
+ box-shadow:inset 0 0 20px #e5d5b530;
+}
+
+.letter p{
+ margin:0 0 18px;
+}
+
+.signature{
+ color:#a93643;
+ font-style:italic;
+ font-family:Georgia,serif;
+}
+
+#letter{
+ display:none;
+ animation:letterOpen 1.5s ease forwards;
+}
+
+@keyframes letterOpen{
+ from{opacity:0;transform:translateY(35px) rotateX(8deg)}
+ to{opacity:1;transform:translateY(0) rotateX(0)}
+}
+
+#locked{display:none}
+
+/* Music button */
+.music-btn{
+ position:fixed;
+ right:18px;
+ bottom:18px;
+ z-index:5;
+ border:none;
+ padding:12px 18px;
+ border-radius:30px;
+ background:#d5b46b;
+ color:#253c30;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 5px 20px #0005;
+ transition:.3s;
+}
+
+.music-btn:hover{
+ transform:scale(1.08);
+ background:#f4d998;
+}
+
+/* Decorations */
+.decor{
+ font-size:22px;
+ display:inline-block;
+ animation:sway 3s infinite ease-in-out;
+}
+
+@keyframes sway{
+ 50%{transform:rotate(15deg) translateY(-5px)}
+}
+
+.footer{
+ margin-top:25px;
+ letter-spacing:8px;
+ animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+ to{opacity:.4;text-shadow:0 0 15px gold}
+}
+
+a{color:#a93643}
+
+@media(max-width:480px){
+ .card{padding:25px 16px}
+ .letter{padding:18px;font-size:14px}
+ h1{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Snowflakes -->
+<div id="snow"></div>
+
+<div class="card">
+
+ <div class="icon">💌</div>
+
+ <div class="decor">✦ 🎄 ✦</div>
+
+ <div id="locked">
+  <h1>Not yet! 🎁</h1>
+  <p>Your Christmas letter is still waiting.</p>
+  <p>Please finish the five-minute countdown on the cake page first.</p>
+  <a href="cake.html">Return to the cake 🎂</a>
+ </div>
+
+ <div id="letter">
+
+  <div class="subtitle">A little Christmas surprise</div>
+
+  <h1>Merry Christmas! ❤️</h1>
+
+  <p style="color:#9b8152">
+   ✨ A special letter made just for you ✨
+  </p>
+
+  <div class="letter">
+
+   <strong>Dear MEA,</strong>
+
+   <p>Merry Christmas! 🎄❤️</p>
+
+   <p>
+   As this year comes to an end, I just want to remind you that life isn't always perfect. There are difficult days, unexpected changes, and moments when everything feels overwhelming. But remember, every challenge is an opportunity to grow and become stronger.
+   </p>
+
+   <p>
+   I know that we only met a few months ago, and we didn't really talk or play together that much before because you were in Vietnam. Now that you're here in the Philippines, we've finally had more time to talk and get to know each other, especially when it comes to our hobbies and the things we enjoy. I'm glad that we got the chance to talk more and share those little moments.
+   </p>
+
+   <p>
+   I also want to say that I know I've been hard on you sometimes, and I'm sorry if I wasn't able to give you the things you wanted. I know this gift might seem small compared to everything you've given me, but I hope you still appreciate it. And by the way, thank you so much for the gift you gave me in the game. I really appreciate it, and it means a lot to me.
+   </p>
+
+   <p>
+   I hope this Christmas brings peace to your heart and warmth to your home. Don't be too hard on yourself for the things that didn't go as planned. You've made it through another year, and that's something worth appreciating.
+   </p>
+
+   <p>
+   May you find happiness in the little things, strength in difficult times, and courage to face whatever comes your way. I hope the coming year brings new opportunities, beautiful memories, good health, and countless reasons to smile.
+   </p>
+
+   <p>
+   Always remember that you matter, your efforts are never wasted, and better days are ahead.
+   </p>
+
+
+   You're one of the best people I've met in 2026. I'm really grateful that our paths crossed, and I'm happy that I got to know you better. Thank you for being part of my year. ❤️
+   <br><br>
+
+
+   <p>
+   Merry Christmas! May your heart always be filled with peace, hope, and happiness. ❤️🎄
+   </p>
+
+   <br>
+
+   <div class="signature">From your friend, with love ♡</div>
+   <strong>-SHAN</strong>
+
+  </div>
+
+  <div class="footer">🎄 ⭐ 🎁 ✨</div>
+
+  <p style="font-size:13px;color:#9b8152">
+   Made with care, just for you. ❤️
+  </p>
+
+ </div>
+
+</div>
+
+<!-- Background music -->
+<audio id="music" loop preload="auto">
+ <source src="Coming Up Roses (best part looped) - Harry Styles.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn">🎵 Play Music</button>
+
+<script>
+
+/* Snowfall */
+const snowContainer=document.getElementById("snow");
+
+for(let i=0;i<65;i++){
+ const flake=document.createElement("div");
+ flake.className="snow";
+ flake.textContent=["❄","❅","❆","•"][Math.floor(Math.random()*4)];
+
+ flake.style.left=Math.random()*100+"%";
+ flake.style.fontSize=(Math.random()*12+8)+"px";
+ flake.style.animationDuration=(Math.random()*8+6)+"s";
+ flake.style.animationDelay=(Math.random()*-15)+"s";
+
+ snowContainer.appendChild(flake);
+}
+
+/* Unlock system */
+const unlockAt=Number(
+ localStorage.getItem("christmasLetterUnlockAt")||0
+);
+
+if(unlockAt>0 && Date.now()>=unlockAt){
+ document.getElementById("letter").style.display="block";
+}else{
+ document.getElementById("locked").style.display="block";
+}
+
+/* Music */
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+
+music.volume=0.35;
+
+async function playMusic(){
+ try{
+  await music.play();
+  musicBtn.textContent="🎵 Pause Music";
+ }catch(error){
+  musicBtn.textContent="🎵 Play Music";
+ }
+}
+
+musicBtn.addEventListener("click",()=>{
+ if(music.paused){
+  playMusic();
+ }else{
+  music.pause();
+  musicBtn.textContent="🎵 Play Music";
+ }
+});
+
+/* Try autoplay */
+window.addEventListener("load",()=>{
+ playMusic();
+});
+
+</script>
+
+</body>
+</html>
