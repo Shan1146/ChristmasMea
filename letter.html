@@ -298,16 +298,9 @@ for(let i=0;i<65;i++){
  snowContainer.appendChild(flake);
 }
 
-/* Unlock system */
-const unlockAt=Number(
- localStorage.getItem("christmasLetterUnlockAt")||0
-);
-
-if(unlockAt>0 && Date.now()>=unlockAt){
- document.getElementById("letter").style.display="block";
-}else{
- document.getElementById("locked").style.display="block";
-}
+/* Unlock letter immediately */
+document.getElementById("letter").style.display="block";
+document.getElementById("locked").style.display="none";
 
 /* Music */
 const music=document.getElementById("music");
